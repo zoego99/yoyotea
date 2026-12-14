@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOYOTEA 悠悠茶坊｜東方美學・吉祥茶禮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #8F1D21;
+      --crimson-dark: #5E1114;
+      --gold: #D4A148;
+      --gold-light: #F2D79B;
+      --cream: #FAF5EA;
+      --cream-dark: #EFE5D1;
+      --tea-green: #5B7030;
+      --ink: #2C1A16;
+      --ink-light: #5C4742;
+      --shadow: 0 14px 35px rgba(94, 17, 20, 0.12);
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 導覽列 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(250, 245, 234, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 161, 72, 0.35);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--crimson);
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--ink-light);
+      display: block;
+      letter-spacing: 0.15em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding-bottom: 4px;
+      transition: var(--transition);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--crimson);
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--crimson);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* 最上方 Hero Slider 翻轉輪播 */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 92vh;
+      min-height: 580px;
+      max-height: 860px;
+      margin-top: 68px;
+      overflow: hidden;
+      background: var(--crimson-dark);
+    }
+
+    .slides-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.05);
+      transition: opacity 0.9s ease, transform 1.2s ease, visibility 0.9s;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.76);
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(44, 26, 22, 0.78) 0%,
+        rgba(44, 26, 22, 0.35) 55%,
+        rgba(44, 26, 22, 0.1) 100%
+      );
+      display: flex;
+      align-items: center;
+    }
+
+    .slide-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 2rem;
+      color: #fff;
+    }
+
+    .slide-tag {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+      background: rgba(143, 29, 33, 0.45);
+    }
+
+    .slide-content h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .slide-content p {
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      max-width: 540px;
+      color: #F7EFE2;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: linear-gradient(135deg, var(--gold), #B8832B);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      letter-spacing: 0.1em;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 161, 72, 0.45);
+    }
+
+    /* Slider 左右箭頭與圓點控制 */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(44, 26, 22, 0.45);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .slider-arrow:hover {
+      background: var(--crimson);
+      border-color: var(--gold);
+    }
+
+    .slider-prev { left: 1.5rem; }
+    .slider-next { right: 1.5rem; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dot.active {
+      width: 34px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    /* 共用區塊樣式 */
+    section {
+      padding: 5.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--ink);
+      font-weight: 900;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.85rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      border-radius: 2px;
+    }
+
+    /* 品牌故事與吉祥物介紹 */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .story-visual {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      border: 1px solid rgba(212, 161, 72, 0.4);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .story-visual img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 1rem;
+      transition: transform 0.5s ease;
+    }
+
+    .story-visual:hover img {
+      transform: translateY(-6px);
+    }
+
+    .story-badge {
+      display: inline-block;
+      background: var(--cream-dark);
+      color: var(--crimson);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .story-text h3 {
+      font-size: 1.75rem;
+      color: var(--crimson);
+      margin-bottom: 1.25rem;
+      line-height: 1.4;
+    }
+
+    .story-text p {
+      color: var(--ink-light);
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+
+    .brand-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .pillar {
+      background: #fff;
+      padding: 1.1rem;
+      border-radius: 14px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .pillar strong {
+      display: block;
+      color: var(--crimson);
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar span {
+      font-size: 0.85rem;
+      color: var(--ink-light);
+    }
+
+    /* 東方美學視覺圖騰 */
+    .motifs-section {
+      background: var(--cream-dark);
+      border-top: 1px solid rgba(212, 161, 72, 0.3);
+      border-bottom: 1px solid rgba(212, 161, 72, 0.3);
+    }
+
+    .motifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .motif-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      border: 1px solid rgba(212, 161, 72, 0.3);
+      transition: var(--transition);
+    }
+
+    .motif-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--gold);
+    }
+
+    .motif-card img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+    }
+
+    .motif-card h4 {
+      font-family: 'Noto Serif TC', serif;
+      color: var(--crimson);
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .motif-card p {
+      font-size: 0.88rem;
+      color: var(--ink-light);
+    }
+
+    /* 精選茶禮系列 */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 161, 72, 0.35);
+      box-shadow: 0 8px 24px rgba(44, 26, 22, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-img-box {
+      background: radial-gradient(circle, #FFFDF8 35%, #F5EAD6 100%);
+      padding: 2rem;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .product-img-box img {
+      max-height: 220px;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-box img {
+      transform: scale(1.06);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--crimson);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+
+    .product-body {
+      padding: 1.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-body h3 {
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .product-body p {
+      font-size: 0.94rem;
+      color: var(--ink-light);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(212, 161, 72, 0.5);
+    }
+
+    .price {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--crimson);
+    }
+
+    .btn-outline {
+      padding: 0.5rem 1.25rem;
+      border: 1.5px solid var(--crimson);
+      color: var(--crimson);
+      background: transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    /* 品茗沖泡指南 */
+    .brewing-box {
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 3.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .brewing-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .step-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(242, 215, 155, 0.3);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .step-num {
+      font-family: 'Noto Serif TC', serif;
+      color: var(--gold-light);
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-item h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-item p {
+      font-size: 0.85rem;
+      color: #F2E6D8;
+    }
+
+    .brewing-visual {
+      text-align: center;
+    }
+
+    .brewing-visual img {
+      max-width: 230px;
+      width: 100%;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    /* 頁尾與聯絡資訊 */
+    footer {
+      background: var(--ink);
+      color: #E6DAC8;
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(212, 161, 72, 0.25);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand img {
+      width: 48px;
+      height: 48px;
+      background: var(--cream);
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    .footer-title {
+      color: var(--gold-light);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-list {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .footer-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #A8988A;
+    }
+
+    /* 禮盒預約 Modal 彈窗 */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(44, 26, 22, 0.68);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      max-width: 460px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--ink-light);
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--crimson);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid rgba(143, 29, 33, 0.3);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    /* RWD 響應式調整 */
+    @media (max-width: 900px) {
+      .story-grid,
+      .brewing-box,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-pillars,
+      .brewing-steps {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero-slider {
+        height: 75vh;
+        min-height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部固定導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <img src="images/logo.png" alt="YOYOTEA Logo" />
+        <div>
+          <span class="brand-name">YOYOTEA</span>
+          <span class="brand-sub">悠悠茶坊・東方茶禮</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#motifs">吉祥美學</a></li>
+          <li><a href="#products">精選茶禮</a></li>
+          <li><a href="#brewing">品茗之道</a></li>
+          <li><a href="#contact">企業採購</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 最上方 Hero Slider 翻轉輪播 -->
+  <section id="top" class="hero-slider" aria-label="精選主視覺輪播">
+    <div class="slides-wrapper">
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <img src="images/slide1.jpg" alt="悠悠雙罐珍藏茶禮盒" />
+        <div class="slide-overlay">
+          <div class="slide-content">
+            <span class="slide-tag">2026 年度限定・吉羊獻瑞</span>
+            <h1>一盞高山清韻<br />傳遞歲月靜好的心意</h1>
+            <p>嚴選台灣高海拔手採烏龍，揉合東方緋紅燙金工藝與品牌萌羊吉祥物，打造最有溫度的節慶茶禮。</p>
+            <a href="#products" class="btn-primary">探索精選禮盒</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="images/slide2.jpg" alt="羊羊得意御品方盒" />
+        <div class="slide-overlay">
+          <div class="slide-content">
+            <span class="slide-tag">匠心工藝・瑞雲梅香</span>
+            <h1>花開富貴迎新春<br />萌羊伴茶暖人心</h1>
+            <p>梅花綻放、祥雲繚繞，將傳統吉祥紋樣轉化為現代東方美學，讓每一次開盒都充滿驚喜與祝福。</p>
+            <a href="#story" class="btn-primary">認識品牌故事</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="images/slide3.jpg" alt="金緞帶抽屜式尊榮茶禮" />
+        <div class="slide-overlay">
+          <div class="slide-content">
+            <span class="slide-tag">企業贈禮・尊榮客製</span>
+            <h1>金緞繫情・茶香致遠<br />專屬您的體面好禮</h1>
+            <p>抽屜式精裝禮盒搭配香檳金手工緞帶，無論年節拜訪或企業商務贈禮，皆能展現非凡品味。</p>
+            <button class="btn-primary" onclick="openModal('企業客製禮盒諮詢')">立即預約諮詢</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 左右切換按鈕 -->
+    <button class="slider-arrow slider-prev" id="prevSlide" aria-label="上一張">&#10094;</button>
+    <button class="slider-arrow slider-next" id="nextSlide" aria-label="下一張">&#10095;</button>
+
+    <!-- 底部圓點指示器 -->
+    <div class="slider-dots" id="sliderDots">
+      <button class="dot active" data-index="0" aria-label="第 1 張"></button>
+      <button class="dot" data-index="1" aria-label="第 2 張"></button>
+      <button class="dot" data-index="2" aria-label="第 3 張"></button>
+    </div>
+  </section>
+
+  <!-- 品牌故事 -->
+  <section id="story">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">OUR STORY</span>
+        <h2 class="section-title">新芽初綻・悠然品茗</h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-visual">
+          <img src="images/logo.png" alt="YOYOTEA 小羊嫩芽品牌標誌" />
+          <div>
+            <span class="story-badge">品牌精神象徵・茶芽小羊</span>
+          </div>
+        </div>
+        <div class="story-text">
+          <h3>「茶」字拆解為草、人、木，<br />是一場人與自然最溫柔的相遇。</h3>
+          <p>
+            <strong>YOYOTEA 悠悠茶坊</strong> 以「純真、溫暖、吉慶」為品牌初衷，將頭頂金色茶芽的微笑小羊化作品牌靈魂。小羊象徵著溫潤如玉的茶湯性格，而頂端那一抹金黃嫩芽，代表我們對「一心二葉」鮮採茶菁的堅持。
+          </p>
+          <p>
+            我們將傳統中式宮廷紅、燙金線條與現代可愛角色結合，打破傳統茶葉禮盒的嚴肅距離感，讓年輕世代與長輩都能在茶香中會心一笑。
+          </p>
+          <div class="brand-pillars">
+            <div class="pillar">
+              <strong>100% 台灣茶源</strong>
+              <span>高海拔雲霧茶區契作，逐批農藥檢驗合格</span>
+            </div>
+            <div class="pillar">
+              <strong>東方美學包裝</strong>
+              <span>緋紅、暖金、米白三色交織，兼具質感與喜氣</span>
+            </div>
+            <div class="pillar">
+              <strong>手作溫度烘焙</strong>
+              <span>資深製茶師文火慢焙，保留花果清香與回甘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五大吉祥圖騰美學 -->
+  <section id="motifs" class="motifs-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">EASTERN MOTIFS</span>
+        <h2 class="section-title">五福吉祥視覺圖騰</h2>
+      </div>
+      <div class="motifs-grid">
+        <div class="motif-card">
+          <img src="images/pattern1.png" alt="寒梅報喜" />
+          <h4>寒梅報喜</h4>
+          <p>五瓣金邊紅梅象徵五福臨門，傳遞堅韌與新春喜訊。</p>
+        </div>
+        <div class="motif-card">
+          <img src="images/pattern2.png" alt="金縷祥雲" />
+          <h4>金縷祥雲</h4>
+          <p>綿延流轉的紅金雲紋，寓意吉祥如意、好運連綿不絕。</p>
+        </div>
+        <div class="motif-card">
+          <img src="images/pattern3.png" alt="雲端新芽" />
+          <h4>雲端新芽</h4>
+          <p>生於高山雲海間的嫩綠茶芽，象徵生機盎然與純淨甘醇。</p>
+        </div>
+        <div class="motif-card">
+          <img src="images/pattern4.png" alt="福海金波" />
+          <h4>福海金波</h4>
+          <p>層疊推進的海水江崖紋，寄託福壽綿長、事業蒸蒸日上。</p>
+        </div>
+        <div class="motif-card">
+          <img src="images/pattern5.png" alt="圓滿團花" />
+          <h4>圓滿團花</h4>
+          <p>梅枝、祥雲與茶葉環繞成圓，象徵闔家團圓、事事圓滿。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精選茶禮系列 -->
+  <section id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">SIGNATURE GIFT BOXES</span>
+        <h2 class="section-title">精選節慶茶禮系列</h2>
+      </div>
+      <div class="products-grid">
+        <!-- 商品 1 -->
+        <article class="product-card">
+          <div class="product-img-box">
+            <span class="product-tag">熱銷冠軍</span>
+            <img src="images/box1.png" alt="吉羊雙罐珍藏茶禮盒" />
+          </div>
+          <div class="product-body">
+            <h3>吉羊雙罐珍藏茶禮盒</h3>
+            <p>內含「梨山清香烏龍 150g」與「凍頂炭焙烏龍 150g」雙金罐，盒蓋內側飾有立體小羊吉祥物與梅花金波浮雕，開盒即見滿滿祝福。</p>
+            <div class="product-meta">
+              <span class="price">NT$ 1,380</span>
+              <button class="btn-outline" onclick="openModal('吉羊雙罐珍藏茶禮盒 (NT$ 1,380)')">立即預訂</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 商品 2 -->
+        <article class="product-card">
+          <div class="product-img-box">
+            <span class="product-tag">典藏方盒</span>
+            <img src="images/box2.png" alt="瑞雲萌羊御品茶禮盒" />
+          </div>
+          <div class="product-body">
+            <h3>瑞雲萌羊御品茶禮盒</h3>
+            <p>精巧方形金屬梅花扣禮盒，搭配紅圍巾小羊立體貼飾與海浪金紋，內附 24 入獨立充氮原葉立體茶包，隨時隨地輕鬆享受好茶。</p>
+            <div class="product-meta">
+              <span class="price">NT$ 980</span>
+              <button class="btn-outline" onclick="openModal('瑞雲萌羊御品茶禮盒 (NT$ 980)')">立即預訂</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 商品 3 -->
+        <article class="product-card">
+          <div class="product-img-box">
+            <span class="product-tag">企業首選</span>
+            <img src="images/box3.png" alt="金緞尊榮抽屜茶禮盒" />
+          </div>
+          <div class="product-body">
+            <h3>金緞尊榮抽屜茶禮盒</h3>
+            <p>手工繫上香檳金蝴蝶結緞帶，抽屜式雙層結構設計，嚴選日月潭紅玉紅茶與阿里山金萱雙拼組合，大器典雅、送禮首選。</p>
+            <div class="product-meta">
+              <span class="price">NT$ 1,680</span>
+              <button class="btn-outline" onclick="openModal('金緞尊榮抽屜茶禮盒 (NT$ 1,680)')">立即預訂</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 品茗沖泡指南 -->
+  <section id="brewing">
+    <div class="container">
+      <div class="brewing-box">
+        <div>
+          <span style="color: var(--gold-light); letter-spacing: 0.2em; font-size: 0.85rem;">BREWING GUIDE</span>
+          <h2 class="serif" style="font-size: 2rem; margin: 0.4rem 0 0.8rem;">三步喚醒高山茶韻</h2>
+          <p style="color: #F2E6D8;">好茶值得溫柔對待，掌握水溫與時間比例，讓每一片捲曲茶葉在壺中舒展綻放。</p>
+          <div class="brewing-steps">
+            <div class="step-item">
+              <span class="step-num">01. 溫壺置茶</span>
+              <h4>茶水比 1 : 50</h4>
+              <p>先以熱水溫潤茶具，放入約 3g（鋪滿壺底一層）原葉茶菁。</p>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02. 90°C 鮮注</span>
+              <h4>高沖喚醒茶香</h4>
+              <p>烏龍與金萱建議 90°C–95°C 熱水沖泡，避開沸水直沖苦澀。</p>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03. 靜候 50 秒</span>
+              <h4>可回沖 4–5 泡</h4>
+              <p>第一泡靜置 50 秒出湯，後續每泡增加 15 秒，層次更顯甘甜。</p>
+            </div>
+          </div>
+        </div>
+        <div class="brewing-visual">
+          <img src="images/teapot.png" alt="YOYOTEA 吉祥小羊茶壺插畫" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="YOYOTEA Logo" />
+          <div>
+            <strong class="serif" style="color: #fff; font-size: 1.25rem; letter-spacing: 0.08em;">YOYOTEA 悠悠茶坊</strong>
+            <p style="font-size: 0.82rem; color: var(--gold-light);">以一盞好茶，溫暖每個相聚時刻</p>
+          </div>
+        </div>
+        <p style="font-size: 0.9rem; color: #C7B8A8;">
+          提供年節禮盒、企業大宗採購、婚禮小物與客製化品牌燙金服務，歡迎來信或線上預約試飲。
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-title">快速導覽</h4>
+        <ul class="footer-list">
+          <li><a href="#top" style="color: inherit; text-decoration: none;">回到頂部</a></li>
+          <li><a href="#story" style="color: inherit; text-decoration: none;">品牌故事</a></li>
+          <li><a href="#motifs" style="color: inherit; text-decoration: none;">吉祥視覺美學</a></li>
+          <li><a href="#products" style="color: inherit; text-decoration: none;">精選茶禮系列</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">聯絡與訂購</h4>
+        <ul class="footer-list">
+          <li>客服專線：02-2345-6789</li>
+          <li>服務時間：週一至週五 09:30 - 18:00</li>
+          <li>電子信箱：service@yoyotea.example.com</li>
+          <li>門市地址：台北市大安區茶香巷 18 號</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 YOYOTEA 悠悠茶坊 All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- 禮盒預訂彈窗 -->
+  <div class="modal" id="orderModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="關閉">&times;</button>
+      <h3 class="serif" style="color: var(--crimson); font-size: 1.45rem; margin-bottom: 0.4rem;">茶禮預訂與專人諮詢</h3>
+      <p style="font-size: 0.88rem; color: var(--ink-light); margin-bottom: 1.2rem;">填寫以下資訊，我們的茶禮顧問將於 24 小時內與您聯繫。</p>
+      <form onsubmit="handleOrderSubmit(event)">
+        <div class="form-group">
+          <label for="giftSelect">選擇禮盒款式</label>
+          <input type="text" id="giftSelect" readonly />
+        </div>
+        <div class="form-group">
+          <label for="customerName">聯絡人姓名</label>
+          <input type="text" id="customerName" placeholder="請輸入您的稱呼" required />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">聯絡電話 / LINE ID</label>
+          <input type="text" id="customerPhone" placeholder="請輸入手機號碼或 LINE ID" required />
+        </div>
+        <div class="form-group">
+          <label for="giftQty">預計盒數與備註</label>
+          <textarea id="giftQty" rows="2" placeholder="例如：10 盒，預計下週五前到貨"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">送出預約需求</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Hero Slider 自動翻轉與手動切換邏輯
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentIndex = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+      if (index >= slides.length) currentIndex = 0;
+      else if (index < 0) currentIndex = slides.length - 1;
+      else currentIndex = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentIndex);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function nextSlide() {
+      showSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentIndex - 1);
+    }
+
+    function startAutoSlide() {
+      slideTimer = setInterval(nextSlide, 5000);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(slideTimer);
+      startAutoSlide();
+    }
+
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetAutoSlide();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetAutoSlide();
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        showSlide(idx);
+        resetAutoSlide();
+      });
+    });
+
+    // 滑鼠懸停時暫停自動翻轉
+    const heroSlider = document.querySelector('.hero-slider');
+    heroSlider.addEventListener('mouseenter', () => clearInterval(slideTimer));
+    heroSlider.addEventListener('mouseleave', startAutoSlide);
+
+    startAutoSlide();
+
+    // 預訂彈窗控制
+    const modal = document.getElementById('orderModal');
+    const giftInput = document.getElementById('giftSelect');
+
+    function openModal(giftName) {
+      giftInput.value = giftName;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('customerName').value;
+      const gift = giftInput.value;
+      alert(`感謝 ${name} 的預約！\n我們已收到您對「${gift}」的諮詢需求，專人將盡快與您聯繫。`);
+      e.target.reset();
+      closeModal();
+    }
+  </script>
+</body>
+</html>
